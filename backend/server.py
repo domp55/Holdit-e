@@ -384,7 +384,7 @@ async def download_file(file_id: str, current_user: User = Depends(get_current_u
     if not file_path.exists():
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="File not found on disk")
     
-    return FileResponse(
+    return FastAPIFileResponse(
         path=file_path,
         filename=file_doc['original_filename'],
         media_type=file_doc.get('mime_type', 'application/octet-stream')
